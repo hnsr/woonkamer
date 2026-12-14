@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Living room · Thuis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211d19">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M3 24V9l13-6 13 6v15l-13 6L3 24Zm0 0 13-6 13 6M16 3v15M3 9l7 3.25V21m19-12-7 3.25v8.5M10 12.25l6-2.75 6 2.75"/></symbol>
+  <symbol id="walk" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m-15.6 0 2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4.5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 0 1 5.7.6c0 2.5-2.9 2.1-2.9 4M12 17h.01" stroke-width="2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+  <symbol id="contract" viewBox="0 0 24 24"><path d="M8 4v5H3m13-5v5h5m0 6h-5v5M3 15h5v5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5m6-14h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-5M3 16l4-4 2 2m6-2 2-2 4 4"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h6V4m6 16v-8h4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+<main>
+ <canvas id="room" aria-label="Interactive 3D model of the living room. Drag to look around, or use the arrow keys to move."></canvas>
+ <svg id="dimensions" class="inplan" aria-hidden="true"></svg>
+ <div id="wipe" hidden>
+   <img id="photo" alt="Original living room photograph">
+   <div id="divider"><span><svg><use href="#left"/></svg><svg><use href="#right"/></svg></span></div>
+   <input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal original photograph">
+   <div class="labels"><span>Photo</span><span>3D model</span></div>
+ </div>
+ <div id="target" hidden></div>
+ <div id="shade"></div>
+ <header>
+  <h1><svg><use href="#logo"/></svg>Living room</h1>
+  <nav class="glass row" aria-label="View mode">
+   <button id="inside" aria-pressed="true"><svg><use href="#walk"/></svg>Walkthrough</button>
+   <button id="overhead" aria-pressed="false"><svg><use href="#cube"/></svg>3D plan</button>
+  </nav>
+  <div class="tools row">
+   <button class="glass" id="light" title="Switch to daylight" aria-label="Switch to daylight"><svg><use href="#moon"/></svg><span>Evening</span></button>
+   <div class="glass row">
+    <button id="saveview" class="icon" title="Save view as PNG" aria-label="Save view as PNG"><svg><use href="#save"/></svg></button>
+    <button id="guide" class="icon" title="Controls and dimensions" aria-label="Controls and dimensions"><svg><use href="#help"/></svg></button>
+    <button id="full" class="icon" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+   </div>
+  </div>
+ </header>
+ <footer>
+  <div class="caption" aria-live="polite"><div id="number">View 01 / 05</div><h2 id="title">Entrance</h2></div>
+  <div class="centre">
+   <div id="hint"><svg><use href="#drag"/></svg><span>Drag to look around</span></div>
+   <div id="tour" class="glass row inroom">
+     <button class="icon" id="prev" aria-label="Previous view"><svg><use href="#left"/></svg></button>
+     <div id="stops" class="row" role="group" aria-label="Camera positions"></div>
+     <button class="icon" id="next" aria-label="Next view"><svg><use href="#right"/></svg></button>
+   </div>
+   <div class="glass row inplan" id="planTools">
+     <button id="oblique" aria-pressed="true"><svg><use href="#cube"/></svg>Perspective</button>
+     <button id="top" aria-pressed="false"><svg><use href="#plan"/></svg>Top view</button>
+   </div>
+  </div>
+  <div class="end">
+   <button id="reference" class="glass inroom"><svg><use href="#compare"/></svg><span>Compare photo</span></button>
+   <button id="resetplan" class="glass inplan"><svg><use href="#reset"/></svg>Reset view</button>
+  </div>
+ </footer>
+ <dialog id="info">
+  <div class="row"><h2>Explore the room</h2><button class="icon" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <dl>
+   <dt>Look around</dt><dd>Drag the scene. Scroll or pinch to zoom.</dd>
+   <dt>Move</dt><dd>Select an open spot on the floor, or use WASD or the arrow keys.</dd>
+   <dt>Change views</dt><dd>Choose a thumbnail or press 1–5. Select the current view again to reset it.</dd>
+   <dt>Compare</dt><dd>Drag the divider across a matching photo and model. Press Esc to return.</dd>
+   <dt>3D plan</dt><dd>Drag to orbit. Select Top view to see the floor layout.</dd>
+  </dl>
+  <div class="note"><b>Estimated dimensions</b><p>4.60 m wide × 5.28 m deep × 2.66 m high</p>
+  <p>Reconstructed from five wide-angle photos using a 1.80 m BESTÅ as the scale reference. Furniture sizes, adjoining spaces, outside views and daylight are approximate.</p></div>
+ </dialog>
+ <div id="loading" role="status"><svg><use href="#logo"/></svg><span>Opening the living room…</span></div>
+</main>
+<script>const assets=/*ASSETS*/;</script>
+<script>/*APP*/</script>
+<!-- THREELICENSE -->
+</body></html>

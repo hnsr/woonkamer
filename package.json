@@ -1,0 +1,15 @@
+{
+  "name":"thuis-archviz",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node tools/build.mjs",
+    "dev":"npm run build && python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
+    "test":"node tools/test.mjs",
+    "bake":"node tools/bake.mjs 3",
+    "export":"node tools/export.mjs",
+    "previews":"node tools/preview.mjs"
+  },
+  "dependencies":{"three":"0.172.0"},
+  "devDependencies":{"esbuild":"0.27.3","playwright":"1.62.1"}
+}
